@@ -1,0 +1,12 @@
+/workspace/FreelancePlatform.Core/bin/Debug/net8.0/FreelancePlatform.Core.deps.json
+/workspace/FreelancePlatform.Core/bin/Debug/net8.0/FreelancePlatform.Core.dll
+/workspace/FreelancePlatform.Core/bin/Debug/net8.0/FreelancePlatform.Core.pdb
+/workspace/FreelancePlatform.Core/obj/Debug/net8.0/FreelancePlatform.Core.GeneratedMSBuildEditorConfig.editorconfig
+/workspace/FreelancePlatform.Core/obj/Debug/net8.0/FreelancePlatform.Core.AssemblyInfoInputs.cache
+/workspace/FreelancePlatform.Core/obj/Debug/net8.0/FreelancePlatform.Core.AssemblyInfo.cs
+/workspace/FreelancePlatform.Core/obj/Debug/net8.0/FreelancePlatform.Core.csproj.CoreCompileInputs.cache
+/workspace/FreelancePlatform.Core/obj/Debug/net8.0/FreelancePlatform.Core.sourcelink.json
+/workspace/FreelancePlatform.Core/obj/Debug/net8.0/FreelancePlatform.Core.dll
+/workspace/FreelancePlatform.Core/obj/Debug/net8.0/refint/FreelancePlatform.Core.dll
+/workspace/FreelancePlatform.Core/obj/Debug/net8.0/FreelancePlatform.Core.pdb
+/workspace/FreelancePlatform.Core/obj/Debug/net8.0/ref/FreelancePlatform.Core.dll

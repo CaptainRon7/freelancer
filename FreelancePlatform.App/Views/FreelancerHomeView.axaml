@@ -1,0 +1,49 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:FreelancePlatform.App.ViewModels"
+             mc:Ignorable="d"
+             x:Class="FreelancePlatform.App.Views.FreelancerHomeView"
+             x:DataType="vm:FreelancerHomeViewModel">
+  <DockPanel Margin="16" LastChildFill="True">
+    <TextBlock DockPanel.Dock="Top" Text="{Binding Header}" FontSize="20" FontWeight="Bold"/>
+    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,*,Auto,*" Margin="0,8,0,0" >
+      <TextBlock Grid.ColumnSpan="2" Text="Available Projects" FontWeight="Bold"/>
+      <ListBox Grid.Row="1" ItemsSource="{Binding AvailableProjects}" SelectedItem="{Binding SelectedProject, Mode=TwoWay}" Margin="0,4,8,0">
+        <ListBox.ItemTemplate>
+          <DataTemplate>
+            <TextBlock Text="{Binding Title}"/>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+      <StackPanel Grid.Row="1" Grid.Column="1" Spacing="8">
+        <TextBlock Text="Proposal"/>
+        <TextBox Text="{Binding BidProposal, Mode=TwoWay}" AcceptsReturn="True" Height="100"/>
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <TextBlock Text="Amount"/>
+          <NumericUpDown Minimum="0" Maximum="1000000" Value="{Binding BidAmount, Mode=TwoWay}" Width="140"/>
+          <Button Content="Place Bid" Command="{Binding PlaceBidCommand}"/>
+        </StackPanel>
+        <TextBlock Text="{Binding Message}" Foreground="Green"/>
+        <TextBlock Text="Profile" FontWeight="Bold" Margin="0,8,0,0"/>
+        <TextBox Watermark="Display name" Text="{Binding DisplayName, Mode=TwoWay}"/>
+        <TextBox Watermark="Skills (comma-separated)" Text="{Binding SkillsCsv, Mode=TwoWay}"/>
+        <TextBox Watermark="Expertise summary" AcceptsReturn="True" Height="80" Text="{Binding ExpertiseSummary, Mode=TwoWay}"/>
+        <Button Content="Save Profile" Command="{Binding SaveProfileCommand}"/>
+      </StackPanel>
+      <TextBlock Grid.Row="2" Grid.ColumnSpan="2" Text="My Reviews" FontWeight="Bold" Margin="0,8,0,0"/>
+      <ListBox Grid.Row="3" Grid.ColumnSpan="2" ItemsSource="{Binding MyCompletedReviews}">
+        <ListBox.ItemTemplate>
+          <DataTemplate>
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <TextBlock Text="{Binding Rating}"/>
+              <TextBlock Text="-"/>
+              <TextBlock Text="{Binding Comment}"/>
+            </StackPanel>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </Grid>
+  </DockPanel>
+</UserControl>

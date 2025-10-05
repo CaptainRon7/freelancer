@@ -1,0 +1,50 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:FreelancePlatform.App.ViewModels"
+             mc:Ignorable="d"
+             x:Class="FreelancePlatform.App.Views.ClientHomeView"
+             x:DataType="vm:ClientHomeViewModel">
+  <DockPanel Margin="16">
+    <TextBlock DockPanel.Dock="Top" Text="{Binding Header}" FontSize="20" FontWeight="Bold"/>
+    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,*" Margin="0,8,0,0">
+      <TextBlock Grid.ColumnSpan="2" Text="Post New Project" FontWeight="Bold"/>
+      <TextBox Grid.Row="1" Grid.ColumnSpan="2" Watermark="Title" Text="{Binding Title, Mode=TwoWay}"/>
+      <TextBox Grid.Row="2" Grid.ColumnSpan="2" Watermark="Description" Text="{Binding Description, Mode=TwoWay}" AcceptsReturn="True" Height="80"/>
+      <StackPanel Grid.Row="3" Orientation="Horizontal" Spacing="8">
+        <TextBlock Text="Budget"/>
+        <NumericUpDown Minimum="0" Maximum="1000000" Value="{Binding Budget, Mode=TwoWay}" Width="140"/>
+        <DatePicker SelectedDate="{Binding Deadline, Mode=TwoWay}"/>
+      </StackPanel>
+      <TextBox Grid.Row="4" Grid.ColumnSpan="2" Watermark="Required skills (comma-separated)" Text="{Binding RequiredSkillsCsv, Mode=TwoWay}"/>
+      <StackPanel Grid.Row="5" Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="8">
+        <Button Content="Post" Command="{Binding PostProjectCommand}"/>
+        <TextBlock Text="{Binding Message}" Foreground="Green"/>
+      </StackPanel>
+      <TextBlock Grid.Row="6" Grid.ColumnSpan="2" Text="My Projects" FontWeight="Bold"/>
+      <ListBox Grid.Row="7" Grid.ColumnSpan="2" ItemsSource="{Binding MyProjects}" SelectedItem="{Binding SelectedProject, Mode=TwoWay}">
+        <ListBox.ItemTemplate>
+          <DataTemplate>
+            <TextBlock Text="{Binding Title}"/>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+      <TextBlock Grid.Row="8" Grid.ColumnSpan="2" Text="Bids" FontWeight="Bold" Margin="0,8,0,0"/>
+      <Grid Grid.Row="9" Grid.ColumnSpan="2" ColumnDefinitions="*,Auto" RowDefinitions="*">
+        <ListBox ItemsSource="{Binding SelectedProjectBids}" SelectedItem="{Binding SelectedBid, Mode=TwoWay}">
+          <ListBox.ItemTemplate>
+            <DataTemplate>
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock Text="{Binding Amount}"/>
+                <TextBlock Text="-"/>
+                <TextBlock Text="{Binding ProposalText}"/>
+              </StackPanel>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+        <Button Grid.Column="1" Content="Accept Bid" Command="{Binding AcceptBidCommand}" Margin="8,0,0,0"/>
+      </Grid>
+    </Grid>
+  </DockPanel>
+</UserControl>
